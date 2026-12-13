@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>वीडियो लेक्चर स्टूडियो — कक्षा 10 RBSE सामाजिक विज्ञान | Gyanu AI by Rishi Sir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #14050c;
+    --bg-maroon: #2a0a18;
+    --bg-wine: #451026;
+    --card-bg: rgba(48, 12, 28, 0.84);
+    --card-border: rgba(251, 191, 36, 0.32);
+    --gold: #fbbf24;
+    --gold-light: #fef08a;
+    --amber: #f59e0b;
+    --saffron: #f97316;
+    --green: #22c55e;
+    --text-main: #fffbeb;
+    --text-muted: #e5c6cf;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+    background: radial-gradient(circle at 50% 15%, #4a122a 0%, #240814 55%, #12040a 100%);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+
+  /* Sticky Top Navbar */
+  .portal-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: linear-gradient(135deg, rgba(28, 6, 16, 0.96), rgba(66, 15, 37, 0.94));
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+    padding: 10px 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.48);
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hdr-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    background: rgba(251, 191, 36, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .hdr-icon img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  .hdr-titles h1 {
+    font-size: 1.04rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .hdr-titles p {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hdr-pill {
+    background: rgba(251, 191, 36, 0.14);
+    border: 1.3px solid rgba(251, 191, 36, 0.48);
+    color: var(--gold-light);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .hdr-pill:hover { background: rgba(251, 191, 36, 0.26); transform: translateY(-1px); }
+  .hdr-pill.home-pill {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    color: #1c0711;
+    border-color: #fef08a;
+  }
+  .hdr-pill.wa-pill {
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #ffffff;
+    border-color: #86efac;
+  }
+
+  /* Main Container */
+  .studio-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 40px;
+  }
+
+  /* Progress & Search Bar */
+  .top-meta-bar {
+    background: linear-gradient(135deg, rgba(74, 18, 42, 0.85), rgba(34, 8, 20, 0.92));
+    border: 1.5px solid rgba(251, 191, 36, 0.4);
+    border-radius: 20px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .progress-info {
+    flex: 1;
+    min-width: 220px;
+  }
+  .progress-info h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .prog-track {
+    width: 100%;
+    max-width: 380px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24, #22c55e);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 220px;
+    max-width: 320px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(251, 191, 36, 0.45);
+    background: rgba(16, 4, 10, 0.8);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-family: inherit;
+    font-weight: 600;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+  }
+
+  /* 4 Subject Tabs */
+  .subject-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .sub-tab {
+    background: rgba(42, 10, 24, 0.82);
+    border: 1.5px solid rgba(251, 191, 36, 0.3);
+    border-radius: 16px;
+    padding: 12px 10px;
+    color: var(--text-muted);
+    font-family: inherit;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .sub-tab .t-ico { font-size: 1.45rem; }
+  .sub-tab .t-name { font-size: 0.92rem; font-weight: 800; color: #ffffff; }
+  .sub-tab .t-count { font-size: 0.72rem; font-weight: 700; color: var(--gold); }
+
+  .sub-tab:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .sub-tab.active {
+    background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+    border-color: #fef08a;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4);
+  }
+  .sub-tab.active .t-name,
+  .sub-tab.active .t-count {
+    color: #1c0711;
+  }
+
+  /* Book Header Banner */
+  .book-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding: 0 4px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .book-banner h3 {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+  .book-banner span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  /* Chapters Grid */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .chapter-card {
+    background: linear-gradient(160deg, rgba(64, 16, 37, 0.86), rgba(26, 6, 15, 0.95));
+    border: 1.5px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+  }
+  .chapter-card.all-watched {
+    border-color: rgba(34, 197, 94, 0.7);
+  }
+
+  .ch-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ch-num {
+    display: inline-block;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    color: var(--gold-light);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .ch-done-badge {
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid #4ade80;
+    color: #bbf7d0;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .ch-title {
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.35;
+  }
+
+  .parts-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .part-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 800;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .part-btn:active { transform: scale(0.97); }
+
+  .part-btn.p1 {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #1c0711;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32);
+  }
+  .part-btn.p2 {
+    background: linear-gradient(135deg, #9d174d, #e11d48);
+    color: #ffffff;
+    border: 1px solid rgba(254, 205, 211, 0.35);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.3);
+  }
+  .part-btn.watched {
+    background: linear-gradient(135deg, #15803d, #22c55e);
+    color: #ffffff;
+    border: 1px solid #86efac;
+  }
+
+  .empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px 20px;
+    background: rgba(42, 10, 24, 0.7);
+    border: 1.5px dashed rgba(251, 191, 36, 0.4);
+    border-radius: 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  .portal-footer {
+    text-align: center;
+    padding: 16px 14px;
+    background: rgba(16, 4, 10, 0.9);
+    border-top: 1px solid rgba(251, 191, 36, 0.25);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .portal-footer strong { color: var(--gold-light); }
+
+  @media (max-width: 780px) {
+    .subject-tabs { grid-template-columns: repeat(2, 1fr); }
+    .chapters-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .parts-row { grid-template-columns: 1fr; }
+    .hdr-titles h1 { font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="portal-header">
+  <div class="header-inner">
+    <div class="brand-box">
+      <div class="hdr-icon">
+        <img src="video.png" alt="Video Studio" onerror="this.style.display='none'; this.parentElement.textContent='🎥';" />
+      </div>
+      <div class="hdr-titles">
+        <h1>वीडियो लेक्चर स्टूडियो — सामाजिक विज्ञान</h1>
+        <p>RBSE कक्षा 10 हिंदी माध्यम • सभी 4 पुस्तकें (22 अध्याय / 44 वीडियो)</p>
+      </div>
+    </div>
+
+    <div class="hdr-actions">
+      <span class="hdr-pill" id="studentPill">👤 विद्यार्थी</span>
+      <a href="index.html" class="hdr-pill home-pill">🏠 होम पेज</a>
+      <a href="https://wa.me/919251477188?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%8B%E0%A4%B7%E0%A4%BF%20%E0%A4%B8%E0%A4%B0!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%B5%E0%A5%80%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A5%8B%20%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%82%E0%A4%A1%E0%A4%BF%E0%A4%AF%E0%A5%8B%20%E0%A4%A6%E0%A5%87%E0%A4%96%20%E0%A4%B0%E0%A4%B9%E0%A4%BE%2F%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="hdr-pill wa-pill">💬 फीडबैक</a>
+    </div>
+  </div>
+</header>
+
+<main class="studio-main">
+  <!-- Progress & Search -->
+  <section class="top-meta-bar">
+    <div class="progress-info">
+      <h2 id="progressText">📊 आपकी वीडियो प्रगति: 0 / 44 वीडियो देखे गए</h2>
+      <div class="prog-track"><div class="prog-fill" id="progressFill"></div></div>
+    </div>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 अध्याय का नाम या नंबर खोजें..." oninput="renderChapters()" />
+    </div>
+  </section>
+
+  <!-- 4 Subject Tabs -->
+  <section class="subject-tabs">
+    <button class="sub-tab active" id="tab_history" onclick="switchSubject('history')">
+      <span class="t-ico">🏛️</span>
+      <span class="t-name">इतिहास</span>
+      <span class="t-count">5 अध्याय • 10 वीडियो</span>
+    </button>
+    <button class="sub-tab" id="tab_geography" onclick="switchSubject('geography')">
+      <span class="t-ico">🌍</span>
+      <span class="t-name">भूगोल</span>
+      <span class="t-count">7 अध्याय • 14 वीडियो</span>
+    </button>
+    <button class="sub-tab" id="tab_polity" onclick="switchSubject('polity')">
+      <span class="t-ico">⚖️</span>
+      <span class="t-name">राजनीति विज्ञान</span>
+      <span class="t-count">5 अध्याय • 10 वीडियो</span>
+    </button>
+    <button class="sub-tab" id="tab_economics" onclick="switchSubject('economics')">
+      <span class="t-ico">💰</span>
+      <span class="t-name">अर्थशास्त्र</span>
+      <span class="t-count">5 अध्याय • 10 वीडियो</span>
+    </button>
+  </section>
+
+  <!-- Active Book Banner -->
+  <div class="book-banner">
+    <h3 id="activeBookTitle">🏛️ इतिहास — भारत और समकालीन विश्व - II</h3>
+    <span id="activeBookSub">हर अध्याय के Part-1 और Part-2 वीडियो उपलब्ध हैं</span>
+  </div>
+
+  <!-- Chapters Grid -->
+  <section class="chapters-grid" id="chaptersGrid"></section>
+</main>
+
+<footer class="portal-footer">
+  © 2026 <strong>Gyanu AI by Rishi Sir</strong> • कक्षा 10 RBSE सामाजिक विज्ञान वीडियो स्टूडियो • सभी अधिकार सुरक्षित।
+</footer>
+
+<script>
+/* ==================== SOURCE-CODE SAFETY SHIELD ==================== */
+(function(){
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
+  document.addEventListener('selectstart', e => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    e.preventDefault();
+  });
+  document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if (
+      e.key === 'F12' || e.keyCode === 123 ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k)) ||
+      ((e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c'].includes(k))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, true);
+})();
+
+const KEY_NAME = 'gyanu_sst10_student_name';
+const KEY_WATCHED = 'gyanu_sst10_watched_videos_v1';
+
+const VIDEO_DATA = {
+  history: {
+    title: '🏛️ इतिहास — भारत और समकालीन विश्व - II',
+    chapters: [
+      { num: 1, name: 'यूरोप में राष्ट्रवाद का उदय', p1: 'https://notebooklm.link.google/GG3Ez6gKwb02', p2: 'https://notebooklm.link.google/8O7BPEEgCKNt' },
+      { num: 2, name: 'भारत में राष्ट्रवाद', p1: 'https://notebooklm.link.google/toeWzz8nvcEi', p2: 'https://notebooklm.link.google/d3evMiu34XUs' },
+      { num: 3, name: 'भूमंडलीकृत विश्व का बनना', p1: 'https://notebooklm.link.google/mtHsLKqwMv53', p2: 'https://notebooklm.link.google/LtiklywfqaP5' },
+      { num: 4, name: 'औद्योगीकरण का युग', p1: 'https://notebooklm.link.google/Vi6Y63UhxtOC', p2: 'https://notebooklm.link.google/0UkF6V2ckTgX' },
+      { num: 5, name: 'मुद्रण संस्कृति और आधुनिक दुनिया', p1: 'https://notebooklm.link.google/HKDypZ58Iynw', p2: 'https://notebooklm.link.google/rX6Iu6A7JhtG' }
+    ]
+  },
+  geography: {
+    title: '🌍 भूगोल — समकालीन भारत - II',
+    chapters: [
+      { num: 1, name: 'संसाधन एवं विकास', p1: 'https://notebooklm.link.google/JLLuf6LMru9v', p2: 'https://notebooklm.link.google/DKqDnslnOqdE' },
+      { num: 2, name: 'वन एवं वन्यजीव संसाधन', p1: 'https://notebooklm.link.google/MSZgzohaDuiG', p2: 'https://notebooklm.link.google/mEhYce3wOzgR' },
+      { num: 3, name: 'जल संसाधन', p1: 'https://notebooklm.link.google/FJaUTU9kroHk', p2: 'https://notebooklm.link.google/PcptDaA010cY' },
+      { num: 4, name: 'कृषि', p1: 'https://notebooklm.link.google/MEBKfdXav04D', p2: 'https://notebooklm.link.google/8wPM64U79oFp' },
+      { num: 5, name: 'खनिज तथा ऊर्जा संसाधन', p1: 'https://notebooklm.link.google/Mhiyg0seWQrZ', p2: 'https://notebooklm.link.google/bF1MPs0hK90U' },
+      { num: 6, name: 'विनिर्माण उद्योग', p1: 'https://notebooklm.link.google/How9ODbZEx9y', p2: 'https://notebooklm.link.google/WCBulLBIIGrD' },
+      { num: 7, name: 'राष्ट्रीय अर्थव्यवस्था की जीवन रेखाएँ', p1: 'https://notebooklm.link.google/azl49y7BZKMn', p2: 'https://notebooklm.link.google/Sc3j0JwwKPno' }
+    ]
+  },
+  polity: {
+    title: '⚖️ राजनीति विज्ञान — लोकतांत्रिक राजनीति - II',
+    chapters: [
+      { num: 1, name: 'सत्ता की साझेदारी', p1: 'https://notebooklm.link.google/zeP3kFhtDBSw', p2: 'https://notebooklm.link.google/ucwwQ0VnV6vP' },
+      { num: 2, name: 'संघवाद', p1: 'https://notebooklm.link.google/FAoRNkB2TiOz', p2: 'https://notebooklm.link.google/bTsp1A5NSxBd' },
+      { num: 3, name: 'जाति, धर्म और लैंगिक मसले', p1: 'https://notebooklm.link.google/bSZgXIJ6X4P4', p2: 'https://notebooklm.link.google/QoZCZAUDSvgk' },
+      { num: 4, name: 'राजनीतिक दल', p1: 'https://notebooklm.link.google/ZX5n97TNKfHA', p2: 'https://notebooklm.link.google/gX2V92Xsl7pn' },
+      { num: 5, name: 'लोकतंत्र के परिणाम', p1: 'https://notebooklm.link.google/gmvEmCTQyG8S', p2: 'https://notebooklm.link.google/sYQQfam3Ew1V' }
+    ]
+  },
+  economics: {
+    title: '💰 अर्थशास्त्र — आर्थिक विकास की समझ',
+    chapters: [
+      { num: 1, name: 'विकास', p1: 'https://notebooklm.link.google/5OwZ6B0SHH2c', p2: 'https://notebooklm.link.google/Sors4HYHmiHY' },
+      { num: 2, name: 'भारतीय अर्थव्यवस्था के क्षेत्रक', p1: 'https://notebooklm.link.google/zu6OkpSqZUdN', p2: 'https://notebooklm.link.google/YpntuGyZTfid' },
+      { num: 3, name: 'मुद्रा और साख', p1: 'https://notebooklm.link.google/nZl51DdX212S', p2: 'https://notebooklm.link.google/SBLc6Z0BOT6f' },
+      { num: 4, name: 'वैश्वीकरण और भारतीय अर्थव्यवस्था', p1: 'https://notebooklm.link.google/U9YvleSIRsHz', p2: 'https://notebooklm.link.google/CZQte9Vni2Ak' },
+      { num: 5, name: 'उपभोक्ता अधिकार', p1: 'https://notebooklm.link.google/0E5VUzjOthTg', p2: 'https://notebooklm.link.google/kb1hee2Hh2Mh' }
+    ]
+  }
+};
+
+let activeSubject = 'history';
+let watchedSet = new Set();
+
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY_WATCHED) || '[]');
+  if (Array.isArray(saved)) watchedSet = new Set(saved);
+} catch (e) {}
+
+const studentName = localStorage.getItem(KEY_NAME) || 'विद्यार्थी';
+document.getElementById('studentPill').textContent = `👤 ${studentName}`;
+
+function markWatched(vidKey) {
+  watchedSet.add(vidKey);
+  try { localStorage.setItem(KEY_WATCHED, JSON.stringify(Array.from(watchedSet))); } catch (e) {}
+  updateProgress();
+  renderChapters();
+}
+
+function updateProgress() {
+  const totalVideos = 44;
+  const count = watchedSet.size;
+  const pct = Math.min(100, Math.round((count / totalVideos) * 100));
+  document.getElementById('progressText').textContent = `📊 आपकी वीडियो प्रगति: ${count} / ${totalVideos} वीडियो देखे गए (${pct}%)`;
+  document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function switchSubject(subKey) {
+  activeSubject = subKey;
+  ['history', 'geography', 'polity', 'economics'].forEach(k => {
+    document.getElementById('tab_' + k).classList.toggle('active', k === subKey);
+  });
+  document.getElementById('searchInput').value = '';
+  renderChapters();
+}
+
+function renderChapters() {
+  const sub = VIDEO_DATA[activeSubject];
+  document.getElementById('activeBookTitle').textContent = sub.title;
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+  const filtered = sub.chapters.filter(ch =>
+    !q ||
+    ch.name.toLowerCase().includes(q) ||
+    String(ch.num).includes(q) ||
+    (`अध्याय ${ch.num}`).includes(q)
+  );
+
+  const grid = document.getElementById('chaptersGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-msg">🔍 "${q}" से मिलता कोई अध्याय इस पुस्तक में नहीं मिला।</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(ch => {
+    const k1 = `${activeSubject}_${ch.num}_1`;
+    const k2 = `${activeSubject}_${ch.num}_2`;
+    const w1 = watchedSet.has(k1);
+    const w2 = watchedSet.has(k2);
+    const allDone = w1 && w2;
+
+    return `
+      <div class="chapter-card ${allDone ? 'all-watched' : ''}">
+        <div class="ch-top">
+          <div>
+            <span class="ch-num">अध्याय ${ch.num}</span>
+            <h4 class="ch-title">${ch.name}</h4>
+          </div>
+          ${allDone ? '<span class="ch-done-badge">✓ पूर्ण</span>' : ''}
+        </div>
+        <div class="parts-row">
+          <a href="${ch.p1}" target="_blank" rel="noopener noreferrer" class="part-btn p1 ${w1 ? 'watched' : ''}" onclick="markWatched('${k1}')">
+            ${w1 ? '✓ भाग 1 देखा गया' : '▶ भाग 1 देखें (Part-1)'}
+          </a>
+          <a href="${ch.p2}" target="_blank" rel="noopener noreferrer" class="part-btn p2 ${w2 ? 'watched' : ''}" onclick="markWatched('${k2}')">
+            ${w2 ? '✓ भाग 2 देखा गया' : '▶ भाग 2 देखें (Part-2)'}
+          </a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+updateProgress();
+renderChapters();
+</script>
+</body>
+</html>
