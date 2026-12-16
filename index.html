@@ -31,6 +31,10 @@
     -webkit-user-select: none;
   }
 
+  @media print {
+    body { display: none !important; }
+  }
+
   input {
     user-select: text;
     -webkit-user-select: text;
@@ -45,7 +49,7 @@
     overflow-x: hidden;
   }
 
-  body.intro-locked {
+  body.modal-locked {
     height: 100%;
     overflow: hidden;
   }
@@ -60,7 +64,7 @@
     z-index: 0;
   }
 
-  /* ==================== 1. ENTRY / WELCOME SCREEN ==================== */
+  /* ==================== 1. ENTRY / WELCOME NAME DIALOG ==================== */
   #startScreen {
     position: fixed;
     inset: 0;
@@ -70,18 +74,18 @@
     justify-content: center;
     padding: 18px;
     background: radial-gradient(circle at 50% 25%, rgba(74, 18, 42, 0.95), rgba(18, 4, 10, 0.98));
-    transition: opacity 0.55s ease, transform 0.55s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
   }
   #startScreen.hidden {
     opacity: 0;
     pointer-events: none;
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 
   .start-card {
     width: 100%;
-    max-width: 440px;
-    background: linear-gradient(160deg, rgba(58, 14, 34, 0.92), rgba(24, 6, 14, 0.96));
+    max-width: 430px;
+    background: linear-gradient(160deg, rgba(58, 14, 34, 0.94), rgba(24, 6, 14, 0.97));
     border: 2px solid rgba(251, 191, 36, 0.55);
     border-radius: 26px;
     padding: 28px 22px 24px;
@@ -177,210 +181,7 @@
   }
   .start-btn:active { transform: scale(0.98); }
 
-  .direct-skip-link {
-    margin-top: 12px;
-    display: inline-block;
-    background: none;
-    border: none;
-    color: #fcd34d;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: underline;
-    opacity: 0.85;
-  }
-
-  /* ==================== 2. 3D MAGIC ARC INTRO OVERLAY ==================== */
-  #introLayer {
-    position: fixed;
-    inset: 0;
-    z-index: 45;
-    display: none;
-    overflow: hidden;
-    background: radial-gradient(circle at 50% 25%, #4e142e 0%, #240814 58%, #100309 100%);
-  }
-  #introLayer.active { display: block; }
-
-  .center-spotlight {
-    position: absolute;
-    left: 50%;
-    bottom: -4%;
-    transform: translateX(-50%);
-    width: min(92vw, 680px);
-    height: 54vh;
-    background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.24) 0%, rgba(249, 115, 22, 0.1) 45%, transparent 72%);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .magic-arc {
-    position: absolute;
-    left: 50%;
-    top: 48%;
-    transform: translate(-50%, -50%) scale(0.85);
-    width: min(86vw, 760px);
-    height: min(50vh, 400px);
-    border-radius: 50%;
-    border: 1.5px dashed rgba(251, 191, 36, 0.28);
-    box-shadow: inset 0 0 60px rgba(251, 191, 36, 0.08);
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .magic-arc.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-  #introTopControls {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    left: 14px;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-  .ctrl-group { display: flex; gap: 8px; pointer-events: auto; }
-  .ctrl-btn {
-    background: rgba(34, 8, 20, 0.85);
-    border: 1.5px solid rgba(251, 191, 36, 0.45);
-    color: #fffbeb;
-    font-family: inherit;
-    font-weight: 800;
-    font-size: 0.82rem;
-    padding: 7px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    backdrop-filter: blur(10px);
-  }
-  .ctrl-btn.skip-btn {
-    background: rgba(249, 115, 22, 0.3);
-    border-color: #fb923c;
-    color: #fed7aa;
-  }
-  .student-badge {
-    pointer-events: auto;
-    background: rgba(34, 8, 20, 0.82);
-    border: 1.5px solid rgba(251, 191, 36, 0.5);
-    color: var(--gold-light);
-    font-weight: 800;
-    font-size: 0.84rem;
-    padding: 6px 14px;
-    border-radius: 999px;
-  }
-
-  /* Bottom Cinema Subtitle Bar (Never covers head or icons!) */
-  #speechBox {
-    position: absolute;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%) translateY(16px);
-    width: min(94vw, 680px);
-    background: rgba(24, 6, 14, 0.92);
-    border: 1.5px solid rgba(251, 191, 36, 0.6);
-    border-radius: 18px;
-    padding: 10px 18px;
-    text-align: center;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(12px);
-    z-index: 35;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
-  #speechBox.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .speech-tag { font-size: 0.74rem; font-weight: 800; color: var(--gold); margin-bottom: 2px; }
-  #speechText { font-size: clamp(0.9rem, 2vw, 1.1rem); font-weight: 700; color: #fff; line-height: 1.4; }
-  .progress-dots { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
-  .p-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.24); transition: all 0.3s; }
-  .p-dot.active { background: var(--gold); transform: scale(1.35); }
-  .p-dot.done { background: #fb923c; }
-
-  #stage { position: absolute; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; }
-
-  #rishiCenter {
-    position: absolute;
-    left: 50%;
-    bottom: 13vh;
-    transform: translateX(-50%) translateY(40px) scale(0.85);
-    width: clamp(200px, 26vw, 310px);
-    aspect-ratio: 3 / 4;
-    z-index: 20;
-    opacity: 0;
-    transition: opacity 0.75s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #rishiCenter.visible { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
-  .rishi-shadow {
-    position: absolute; left: 50%; bottom: 1.5%; transform: translateX(-50%);
-    width: 60%; height: 22px;
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
-    border-radius: 50%; z-index: 0;
-  }
-  .rishi-body {
-    position: relative; width: 100%; height: 100%;
-    transform-origin: bottom center;
-    animation: gentleBreath 2.6s ease-in-out infinite;
-  }
-  @keyframes gentleBreath {
-    0%, 100% { transform: translateY(0px) scaleY(1); }
-    50% { transform: translateY(-3px) scaleY(1.01); }
-  }
-  .rishi-frame {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: contain; opacity: 0; pointer-events: none;
-    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
-  }
-  .rishi-frame.active { opacity: 1; }
-
-  #palmGlow {
-    position: absolute; width: 126px; height: 126px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(251, 191, 36, 0.62) 0%, rgba(249, 115, 22, 0.25) 48%, transparent 72%);
-    transform: translate(-50%, -50%) scale(0);
-    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.45s ease, top 0.45s ease;
-    z-index: 24; pointer-events: none;
-  }
-  #palmGlow.active { transform: translate(-50%, -50%) scale(1.25); }
-
-  .studio-icon {
-    position: absolute;
-    width: clamp(72px, 10vw, 114px);
-    height: clamp(72px, 10vw, 114px);
-    transform: translate(-50%, -50%) scale(0);
-    transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                top 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1),
-                filter 0.4s ease, opacity 0.4s ease;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 15; will-change: left, top, transform;
-  }
-  .studio-icon img {
-    width: 100%; height: 100%; object-fit: contain;
-    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
-  }
-  .studio-icon .icon-label {
-    margin-top: -4px;
-    background: rgba(24, 6, 14, 0.88);
-    border: 1px solid rgba(251, 191, 36, 0.4);
-    color: #fffbeb; font-size: 0.72rem; font-weight: 800;
-    padding: 2px 9px; border-radius: 999px; white-space: nowrap;
-    transition: transform 0.3s, background 0.3s;
-  }
-  .studio-icon.floating { animation: arcFloat 3.4s ease-in-out infinite; }
-  .studio-icon.in-hand { z-index: 30; animation: handHover 1.6s ease-in-out infinite; }
-  .studio-icon.in-hand img {
-    filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.92)) drop-shadow(0 12px 20px rgba(0,0,0,0.5));
-  }
-  .studio-icon.in-hand .icon-label {
-    background: linear-gradient(135deg, #f59e0b, #fbbf24);
-    color: #1c0711; border-color: #fef08a; transform: scale(1.14);
-  }
-  .studio-icon.dimmed { opacity: 0.32; filter: blur(1.2px); }
-
-  @keyframes arcFloat { 0%, 100% { margin-top: 0px; } 50% { margin-top: -10px; } }
-  @keyframes handHover { 0%, 100% { margin-top: 0px; } 50% { margin-top: -8px; } }
-
-  /* ==================== 3. MAIN ROYAL HERITAGE HOME DASHBOARD ==================== */
+  /* ==================== 2. MAIN ROYAL HERITAGE HOME DASHBOARD ==================== */
   #homePortal {
     position: relative;
     z-index: 10;
@@ -469,11 +270,6 @@
     transition: transform 0.15s, background 0.2s;
   }
   .hdr-pill:hover { background: rgba(251, 191, 36, 0.26); transform: translateY(-1px); }
-  .hdr-pill.replay-pill {
-    background: linear-gradient(135deg, #d97706, #f59e0b);
-    color: #1c0711;
-    border-color: #fef08a;
-  }
   .hdr-pill.wa-pill {
     background: linear-gradient(135deg, #16a34a, #22c55e);
     color: #ffffff;
@@ -616,7 +412,7 @@
     line-height: 1.3;
   }
 
-  /* 6 Main 3D Studio Cards Grid */
+  /* 6 Main Studio Cards Grid */
   .studios-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -658,8 +454,8 @@
     border-radius: 999px;
   }
   .studio-card .icon-wrap {
-    width: 88px;
-    height: 88px;
+    width: 82px;
+    height: 82px;
     margin-bottom: 10px;
     display: flex;
     align-items: center;
@@ -820,26 +616,46 @@
     .studios-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   }
   @media (max-width: 640px) {
-    #rishiCenter { width: clamp(175px, 50vw, 235px); bottom: 15vh; }
     .hero-banner { flex-direction: column-reverse; text-align: center; padding: 18px 16px; }
     .hero-avatar { width: 92px; height: 112px; }
     .bonus-card { flex-direction: column; text-align: center; padding: 18px 16px; }
     .bonus-left { flex-direction: column; }
     .bonus-cta { width: 100%; }
     .studio-card { padding: 16px 12px; }
-    .studio-card .icon-wrap { width: 72px; height: 72px; }
+    .studio-card .icon-wrap { width: 70px; height: 70px; }
     .hdr-titles h1 { font-size: 0.92rem; }
   }
+
+  /* Domain Lock Screen */
+  .lock-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #12040a;
+    color: #fffbeb;
+    padding: 24px;
+    text-align: center;
+  }
+  .lock-card {
+    background: #2a0a18;
+    border: 2px solid #ef4444;
+    border-radius: 22px;
+    padding: 32px 24px;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+  .lock-card h1 { color: #f87171; font-size: 1.4rem; margin-bottom: 10px; }
+  .lock-card p { color: #e5c6cf; font-size: 0.92rem; margin-bottom: 12px; line-height: 1.5; }
+
 </style>
 </head>
 <body>
 
 <canvas id="starsCanvas"></canvas>
 
-<!-- Optional Real Recorded Voiceover MP3 -->
-<audio id="voiceAudio" src="intro.mp3" preload="auto"></audio>
-
-<!-- ==================== STEP 1: STUDENT NAME ENTRY ==================== -->
+<!-- ==================== STEP 1: STUDENT NAME DIALOG BOX ==================== -->
 <div id="startScreen">
   <div class="start-card">
     <div class="logo-badge">
@@ -847,46 +663,13 @@
     </div>
     <div class="brand-pill">👑 GYANU AI • रॉयल हेरिटेज पोर्टल</div>
     <h1 class="start-title">कक्षा 10 RBSE सामाजिक विज्ञान</h1>
-    <p class="start-sub">हिंदी माध्यम (इतिहास • भूगोल • राजनीति विज्ञान • अर्थशास्त्र)<br/>अपना नाम लिखें और <b>Start</b> दबाएँ — ऋषि सर के 3D परिचय के साथ शुरुआत करें!</p>
+    <p class="start-sub">हिंदी माध्यम (इतिहास • भूगोल • राजनीति विज्ञान • अर्थशास्त्र)<br/>अपना नाम लिखें और <b>पढ़ाई शुरू करें</b> पर क्लिक करें!</p>
     <input type="text" id="studentNameInput" class="name-input" placeholder="अपना नाम लिखें (जैसे: आरव, पूजा)..." maxlength="24" />
-    <button class="start-btn" onclick="startWithIntro()">🚀 Start — 3D परिचय शुरू करें</button>
-    <button class="direct-skip-link" onclick="enterDirectDashboard()">सीधे होम डैशबोर्ड पर जाएँ ➔</button>
+    <button class="start-btn" onclick="enterDashboard()">🚀 पढ़ाई शुरू करें</button>
   </div>
 </div>
 
-<!-- ==================== STEP 2: 3D MAGIC ARC INTRO LAYER ==================== -->
-<div id="introLayer">
-  <div class="center-spotlight"></div>
-  <div class="magic-arc" id="magicArc"></div>
-
-  <div id="introTopControls">
-    <div class="student-badge" id="introStudentBadge">👋 स्वागत है</div>
-    <div class="ctrl-group">
-      <button class="ctrl-btn" id="muteBtn" onclick="toggleMute()">🔊 आवाज़: ON</button>
-      <button class="ctrl-btn skip-btn" onclick="finishIntro()">⏭️ स्किप</button>
-    </div>
-  </div>
-
-  <!-- Bottom Cinema Subtitle Bar -->
-  <div id="speechBox">
-    <div class="speech-tag" id="speechTag">🎙️ ऋषि सर</div>
-    <div id="speechText">नमस्ते! Gyanu AI के स्मार्ट स्टूडियो में आपका स्वागत है...</div>
-    <div class="progress-dots" id="progressDots"></div>
-  </div>
-
-  <div id="stage">
-    <div id="palmGlow"></div>
-    <div id="rishiCenter">
-      <div class="rishi-shadow"></div>
-      <div class="rishi-body">
-        <img id="frame_closed" class="rishi-frame active" src="rishi.png" alt="Rishi Sir Smile" />
-        <img id="frame_open" class="rishi-frame" src="rishi_open.png" onerror="this.src='rishi.png'" alt="Rishi Sir Speaking" />
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== STEP 3: MAIN SOCIAL SCIENCE HOME DASHBOARD ==================== -->
+<!-- ==================== STEP 2: MAIN SOCIAL SCIENCE HOME DASHBOARD ==================== -->
 <div id="homePortal">
   <header class="portal-header">
     <div class="header-inner">
@@ -902,7 +685,6 @@
 
       <div class="hdr-actions">
         <button class="hdr-pill" id="hdrStudentBtn" onclick="openNameModal()">👤 विद्यार्थी</button>
-        <button class="hdr-pill replay-pill" onclick="replayIntro()">🎙️ परिचय फिर देखें</button>
         <a href="https://wa.me/919251477188?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%8B%E0%A4%B7%E0%A4%BF%20%E0%A4%B8%E0%A4%B0!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Gyanu%20AI%20%E0%A4%95%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%2010%20RBSE%20%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%95%20%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8%20%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%B2%20%E0%A4%95%E0%A4%BE%20%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97%20%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%B9%E0%A4%BE%2F%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="hdr-pill wa-pill">💬 फीडबैक</a>
       </div>
     </div>
@@ -917,7 +699,7 @@
         <p>स्मार्ट बोर्ड और मोबाइल के लिए विशेष रूप से तैयार — चारों पुस्तकों के वीडियो लेक्चर, ऑडियो पॉडकास्ट, रंगीन नोट्स, पिछले वर्षों के बोर्ड प्रश्न (PYQ), 3D फ्लैश कार्ड्स और लाइव क्विज़ एक ही जगह।</p>
       </div>
       <div class="hero-avatar">
-        <img src="rishi.png" alt="Rishi Sir 3D" />
+        <img src="rishi.png" loading="lazy" alt="Rishi Sir" onerror="this.style.display='none'" />
       </div>
     </section>
 
@@ -957,7 +739,7 @@
       </div>
     </section>
 
-    <!-- 6 Main 3D Study Studios -->
+    <!-- 6 Main Study Studios -->
     <div class="section-heading">
       <h3>🎓 6 मुख्य स्मार्ट स्टडी स्टूडियो</h3>
       <span>किसी भी स्टूडियो को चुनें</span>
@@ -965,7 +747,7 @@
     <section class="studios-grid">
       <a href="video.html" class="studio-card">
         <span class="card-badge">HD वीडियो</span>
-        <div class="icon-wrap"><img src="video.png" alt="वीडियो लेक्चर" /></div>
+        <div class="icon-wrap"><img src="video.png" loading="lazy" alt="वीडियो लेक्चर" /></div>
         <h4>वीडियो लेक्चर स्टूडियो</h4>
         <p>इतिहास, भूगोल, राजनीति व अर्थशास्त्र के हर अध्याय की आसान हिंदी व्याख्या।</p>
         <span class="open-btn">🎥 वीडियो देखें ➔</span>
@@ -973,7 +755,7 @@
 
       <a href="audio.html" class="studio-card">
         <span class="card-badge">स्क्रीन-फ़्री</span>
-        <div class="icon-wrap"><img src="audio.png" alt="ऑडियो पॉडकास्ट" /></div>
+        <div class="icon-wrap"><img src="audio.png" loading="lazy" alt="ऑडियो पॉडकास्ट" /></div>
         <h4>ऑडियो पॉडकास्ट</h4>
         <p>सुनकर पूरा अध्याय कहीं भी और कभी भी मिनटों में दोहराएँ।</p>
         <span class="open-btn">🎧 ऑडियो सुनें ➔</span>
@@ -981,7 +763,7 @@
 
       <a href="notes.html" class="studio-card">
         <span class="card-badge">बोर्ड पॉइंट्स</span>
-        <div class="icon-wrap"><img src="notes.png" alt="स्मार्ट नोट्स" /></div>
+        <div class="icon-wrap"><img src="notes.png" loading="lazy" alt="स्मार्ट नोट्स" /></div>
         <h4>स्मार्ट नोट्स</h4>
         <p>परीक्षा के लिए साफ़, संक्षिप्त और महत्वपूर्ण बिंदुओं वाले अध्ययन नोट्स।</p>
         <span class="open-btn">📘 नोट्स पढ़ें ➔</span>
@@ -989,7 +771,7 @@
 
       <a href="pyq.html" class="studio-card">
         <span class="card-badge">बोर्ड स्पेशल</span>
-        <div class="icon-wrap"><img src="pyq.png" alt="PYQ प्रश्न बैंक" /></div>
+        <div class="icon-wrap"><img src="pyq.png" loading="lazy" alt="PYQ प्रश्न बैंक" /></div>
         <h4>PYQ प्रश्न बैंक</h4>
         <p>RBSE बोर्ड परीक्षा के पिछले वर्षों के महत्वपूर्ण प्रश्न और मॉडल उत्तर।</p>
         <span class="open-btn">📝 प्रश्न देखें ➔</span>
@@ -997,7 +779,7 @@
 
       <a href="fcards.html" class="studio-card">
         <span class="card-badge">त्वरित याद</span>
-        <div class="icon-wrap"><img src="fcards.png" alt="3D फ्लैश कार्ड्स" /></div>
+        <div class="icon-wrap"><img src="fcards.png" loading="lazy" alt="3D फ्लैश कार्ड्स" /></div>
         <h4>3D फ्लैश कार्ड्स</h4>
         <p>प्रमुख तिथियाँ, संधियाँ, अनुच्छेद व परिभाषाएँ खेल-खेल में याद करें।</p>
         <span class="open-btn">🃏 कार्ड्स खेलें ➔</span>
@@ -1005,7 +787,7 @@
 
       <a href="quiz.html" class="studio-card">
         <span class="card-badge">लाइव स्कोर</span>
-        <div class="icon-wrap"><img src="quiz.png" alt="इंटरैक्टिव क्विज़" /></div>
+        <div class="icon-wrap"><img src="quiz.png" loading="lazy" alt="इंटरैक्टिव क्विज़" /></div>
         <h4>इंटरैक्टिव क्विज़</h4>
         <p>अध्याय-वार वस्तुनिष्ठ टेस्ट देकर अपनी तैयारी और स्कोर तुरंत परखें।</p>
         <span class="open-btn">🎯 क्विज़ खेलें ➔</span>
@@ -1048,91 +830,67 @@
 </div>
 
 <script>
-/* Anti-copy protection */
+/* ==================== DOMAIN LOCK SECURITY ==================== */
+(function enforceDomainLock() {
+  const allowedDomains = [
+    '10thrbscsocialscience.vercel.app',
+    'www.10thrbscsocialscience.vercel.app',
+    'localhost',
+    '127.0.0.1'
+  ];
+  const currentHost = window.location.hostname.toLowerCase();
+  if (!allowedDomains.includes(currentHost)) {
+    document.body.innerHTML = `
+      <div class="lock-screen">
+        <div class="lock-card">
+          <h1>🔒 Unauthorized Copy Detected</h1>
+          <p>This educational web application is protected and authorized to run only on the official <strong>GYANU AI by Rishi Sir</strong> portal (<strong>10thrbscsocialscience.vercel.app</strong>).</p>
+          <p style="font-size:0.82rem;color:#fbbf24;margin-top:16px;">© 2026 Gyanu AI by Rishi Sir. All Rights Reserved.</p>
+        </div>
+      </div>
+    `;
+    throw new Error('Unauthorized Domain');
+  }
+})();
+
 /* ==================== SOURCE-CODE SAFETY SHIELD ==================== */
 (function(){
-  document.addEventListener('contextmenu', e => e.preventDefault());
-  document.addEventListener('dragstart', e => e.preventDefault());
+  const block = e => { e.preventDefault(); e.stopPropagation(); return false; };
+  document.addEventListener('contextmenu', block);
+  document.addEventListener('dragstart', block);
   document.addEventListener('selectstart', e => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-    e.preventDefault();
+    return block(e);
   });
+  document.addEventListener('copy', block);
+  document.addEventListener('cut', block);
   document.addEventListener('keydown', e => {
     const k = (e.key || '').toLowerCase();
     if (
       e.key === 'F12' || e.keyCode === 123 ||
-      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k)) ||
-      ((e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c'].includes(k))
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) ||
+      ((e.ctrlKey || e.metaKey) && ['u', 's', 'p', 'c', 'a', 'x'].includes(k))
     ) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
+      if (e.target && e.target.tagName === 'INPUT' && ['a','c','x'].includes(k)) return;
+      return block(e);
     }
   }, true);
 })();
 
 const KEY_NAME = 'gyanu_sst10_student_name';
-const KEY_SEEN = 'gyanu_sst10_intro_seen';
-
-/* Exact 26.5s Timestamps Synced to Your intro.mp3 */
-const STUDIOS = [
-  {
-    id: 'video', file: 'video.png', title: 'वीडियो लेक्चर',
-    hand: 'right', mp3Start: 4.5, mp3End: 8.0,
-    speech: 'यहाँ वीडियो लेक्चर से हर अध्याय आसान हो जाएगा।',
-    arcDesktop: { x: 14, y: 42 }, arcMobile: { x: 16, y: 31 }
-  },
-  {
-    id: 'audio', file: 'audio.png', title: 'ऑडियो पॉडकास्ट',
-    hand: 'left', mp3Start: 8.0, mp3End: 11.2,
-    speech: 'ऑडियो पॉडकास्ट से आप सुनकर तुरंत रिवीजन कर सकेंगे।',
-    arcDesktop: { x: 26, y: 24 }, arcMobile: { x: 38, y: 20 }
-  },
-  {
-    id: 'notes', file: 'notes.png', title: 'स्मार्ट नोट्स',
-    hand: 'right', mp3Start: 11.2, mp3End: 14.2,
-    speech: 'स्मार्ट नोट्स में मिलेंगे परीक्षा के सबसे ज़रूरी बिंदु।',
-    arcDesktop: { x: 42, y: 17 }, arcMobile: { x: 62, y: 20 }
-  },
-  {
-    id: 'pyq', file: 'pyq.png', title: 'PYQ प्रश्न बैंक',
-    hand: 'left', mp3Start: 14.2, mp3End: 18.0,
-    speech: 'प्रीवियस ईयर क्वेश्चन बैंक में बोर्ड परीक्षा के पिछले प्रश्न पत्र।',
-    arcDesktop: { x: 58, y: 17 }, arcMobile: { x: 84, y: 31 }
-  },
-  {
-    id: 'fcards', file: 'fcards.png', title: 'फ्लैश कार्ड्स',
-    hand: 'right', mp3Start: 18.0, mp3End: 22.0,
-    speech: 'फ्लैश कार्ड्स से सूत्र और परिभाषाएँ याद करना होगा आसान।',
-    arcDesktop: { x: 74, y: 24 }, arcMobile: { x: 16, y: 47 }
-  },
-  {
-    id: 'quiz', file: 'quiz.png', title: 'इंटरैक्टिव क्विज़',
-    hand: 'left', mp3Start: 22.0, mp3End: 30.0,
-    speech: 'और इंटरैक्टिव क्विज़ से आप अपनी तैयारी खुद परख सकेंगे!',
-    arcDesktop: { x: 86, y: 42 }, arcMobile: { x: 84, y: 47 }
-  }
-];
-
 let studentName = localStorage.getItem(KEY_NAME) || '';
-let introSeenBefore = localStorage.getItem(KEY_SEEN) === '1';
-let isMuted = false;
-let introCancelled = false;
-let lipSyncTimer = null;
-let mp3Raf = null;
-let audioCtx = null;
 
-/* Golden Ambient Particles Background */
+/* Lightweight Golden Ambient Particles Background */
 const canvas = document.getElementById('starsCanvas');
 const ctx = canvas.getContext('2d');
 let stars = [];
 function resizeStars() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  stars = Array.from({ length: 75 }, () => ({
+  stars = Array.from({ length: 55 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
-    r: Math.random() * 1.8 + 0.4,
+    r: Math.random() * 1.6 + 0.4,
     a: Math.random(),
     s: Math.random() * 0.012 + 0.004
   }));
@@ -1143,7 +901,7 @@ window.addEventListener('resize', resizeStars);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   for (const st of stars) {
     st.a += st.s;
-    const alpha = 0.2 + 0.65 * Math.abs(Math.sin(st.a));
+    const alpha = 0.2 + 0.6 * Math.abs(Math.sin(st.a));
     ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
     ctx.beginPath();
     ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
@@ -1152,335 +910,25 @@ window.addEventListener('resize', resizeStars);
   requestAnimationFrame(animStars);
 })();
 
-function playChime(freq = 580, dur = 0.14, type = 'sine', vol = 0.028) {
-  if (isMuted) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(freq * 1.24, audioCtx.currentTime + dur);
-    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start(); osc.stop(audioCtx.currentTime + dur);
-  } catch (e) {}
-}
-
 function updateStudentLabels() {
   const nm = studentName || 'चैंपियन';
-  document.getElementById('introStudentBadge').textContent = `👋 ${nm}`;
   document.getElementById('hdrStudentBtn').textContent = `👤 ${nm}`;
   document.getElementById('heroWelcomeTitle').textContent = `स्वागत है, ${nm}! सामाजिक विज्ञान की स्मार्ट तैयारी शुरू करें`;
 }
 
-/* Stage Icon Builder */
-const stage = document.getElementById('stage');
-const iconElements = {};
-function setupStageIcons() {
-  document.querySelectorAll('.studio-icon').forEach(el => el.remove());
-  const isMobile = window.innerWidth <= 640;
-
-  STUDIOS.forEach((st, idx) => {
-    const el = document.createElement('div');
-    el.className = 'studio-icon';
-    el.id = 'icon_' + st.id;
-    const sp = isMobile ? st.arcMobile : st.arcDesktop;
-    el.style.left = sp.x + 'vw';
-    el.style.top = sp.y + 'vh';
-    el.style.animationDelay = (idx * 0.25) + 's';
-    el.innerHTML = `<img src="${st.file}" alt="${st.title}" /><div class="icon-label">${st.title}</div>`;
-    stage.appendChild(el);
-    iconElements[st.id] = el;
-  });
-
-  const dots = document.getElementById('progressDots');
-  dots.innerHTML = '';
-  for (let i = 0; i <= STUDIOS.length; i++) {
-    const d = document.createElement('div');
-    d.className = 'p-dot';
-    d.id = 'dot_' + i;
-    dots.appendChild(d);
-  }
-}
-
-/* Zero-Jitter Lip-Sync */
-function setMouth(isOpen) {
-  document.getElementById('frame_open').classList.toggle('active', isOpen);
-  document.getElementById('frame_closed').classList.toggle('active', !isOpen);
-}
-function startLipSync() {
-  stopLipSync();
-  let open = true;
-  function tick() {
-    if (introCancelled) return;
-    setMouth(open);
-    const delay = open ? (125 + Math.random() * 105) : (85 + Math.random() * 80);
-    open = !open;
-    lipSyncTimer = setTimeout(tick, delay);
-  }
-  tick();
-}
-function stopLipSync() {
-  if (lipSyncTimer) { clearTimeout(lipSyncTimer); lipSyncTimer = null; }
-  setMouth(false);
-}
-
-function getHandCoords(side) {
-  const rect = document.getElementById('rishiCenter').getBoundingClientRect();
-  if (side === 'right') {
-    return { x: rect.left + rect.width * 0.11, y: rect.top + rect.height * 0.19 };
-  }
-  return { x: rect.left + rect.width * 0.92, y: rect.top + rect.height * 0.36 };
-}
-
-function focusStudio(idx) {
-  const palmGlow = document.getElementById('palmGlow');
-  const isMobile = window.innerWidth <= 640;
-
-  if (idx < 0 || idx >= STUDIOS.length) {
-    palmGlow.classList.remove('active');
-    STUDIOS.forEach(s => {
-      const el = iconElements[s.id];
-      const sp = isMobile ? s.arcMobile : s.arcDesktop;
-      el.classList.remove('in-hand', 'dimmed');
-      el.classList.add('floating');
-      el.style.left = sp.x + 'vw';
-      el.style.top = sp.y + 'vh';
-      el.style.transform = 'translate(-50%, -50%) scale(1)';
-    });
-    return;
-  }
-
-  const activeSt = STUDIOS[idx];
-  const hand = getHandCoords(activeSt.hand);
-  palmGlow.style.left = hand.x + 'px';
-  palmGlow.style.top = hand.y + 'px';
-  palmGlow.classList.add('active');
-
-  STUDIOS.forEach((s, i) => {
-    const el = iconElements[s.id];
-    if (i === idx) {
-      el.classList.remove('floating', 'dimmed');
-      el.classList.add('in-hand');
-      el.style.left = hand.x + 'px';
-      el.style.top = hand.y + 'px';
-      el.style.transform = 'translate(-50%, -50%) scale(1.2)';
-    } else {
-      const sp = isMobile ? s.arcMobile : s.arcDesktop;
-      el.classList.remove('in-hand');
-      el.classList.add('floating', 'dimmed');
-      el.style.left = sp.x + 'vw';
-      el.style.top = sp.y + 'vh';
-      el.style.transform = 'translate(-50%, -50%) scale(0.95)';
-    }
-  });
-}
-
-function setDot(stepIndex) {
-  for (let i = 0; i <= STUDIOS.length; i++) {
-    const d = document.getElementById('dot_' + i);
-    if (!d) continue;
-    d.classList.remove('active', 'done');
-    if (i < stepIndex) d.classList.add('done');
-    else if (i === stepIndex) d.classList.add('active');
-  }
-}
-
-function speakHindi(text, fallbackMs = 3600) {
-  return new Promise(resolve => {
-    if (introCancelled) { resolve(); return; }
-    startLipSync();
-    if (isMuted || !('speechSynthesis' in window)) {
-      setTimeout(() => { stopLipSync(); resolve(); }, fallbackMs);
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'hi-IN'; u.rate = 1.03;
-      const hiVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().includes('hi'));
-      if (hiVoice) u.voice = hiVoice;
-      let doneFlag = false;
-      const done = () => {
-        if (doneFlag) return;
-        doneFlag = true; clearTimeout(safety); stopLipSync(); resolve();
-      };
-      u.onend = done; u.onerror = done;
-      const safety = setTimeout(done, Math.max(fallbackMs + 1500, 5000));
-      window.speechSynthesis.speak(u);
-    } catch (e) {
-      setTimeout(() => { stopLipSync(); resolve(); }, fallbackMs);
-    }
-  });
-}
-
-function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-function toggleMute() {
-  isMuted = !isMuted;
-  document.getElementById('muteBtn').textContent = isMuted ? '🔇 म्यूट' : '🔊 आवाज़: ON';
-  const voiceAudio = document.getElementById('voiceAudio');
-  if (voiceAudio) voiceAudio.muted = isMuted;
-  if (isMuted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-}
-
-function saveNameFromStart() {
+function enterDashboard() {
   const raw = (document.getElementById('studentNameInput').value || '').trim();
   studentName = raw || studentName || 'चैंपियन';
   localStorage.setItem(KEY_NAME, studentName);
   updateStudentLabels();
-}
-
-function startWithIntro() {
-  saveNameFromStart();
   document.getElementById('startScreen').classList.add('hidden');
-  if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
-  runIntroSequence();
-}
-
-function enterDirectDashboard() {
-  saveNameFromStart();
-  localStorage.setItem(KEY_SEEN, '1');
-  document.getElementById('startScreen').classList.add('hidden');
-  showHomeDashboard();
-}
-
-async function runIntroSequence() {
-  introCancelled = false;
-  document.body.classList.add('intro-locked');
-  document.getElementById('homePortal').classList.remove('visible');
-  document.getElementById('introLayer').classList.add('active');
-  setupStageIcons();
-
-  const rishiEl = document.getElementById('rishiCenter');
-  const arcEl = document.getElementById('magicArc');
-  const speechBox = document.getElementById('speechBox');
-  const speechTag = document.getElementById('speechTag');
-  const speechText = document.getElementById('speechText');
-  const voiceAudio = document.getElementById('voiceAudio');
-
-  rishiEl.classList.remove('visible');
-  arcEl.classList.remove('visible');
-  speechBox.classList.remove('visible');
-
-  await wait(80);
-  rishiEl.classList.add('visible');
-  arcEl.classList.add('visible');
-  await wait(240);
-
-  STUDIOS.forEach((st, i) => {
-    setTimeout(() => {
-      if (introCancelled) return;
-      const el = iconElements[st.id];
-      if (!el) return;
-      el.style.transform = 'translate(-50%, -50%) scale(1)';
-      el.classList.add('floating');
-      playChime(460 + i * 65, 0.12, 'triangle', 0.024);
-    }, 100 + i * 100);
-  });
-
-  await wait(750);
-  if (introCancelled) return;
-
-  let mp3Playing = false;
-  try {
-    voiceAudio.currentTime = 0;
-    voiceAudio.muted = isMuted;
-    await voiceAudio.play();
-    mp3Playing = true;
-  } catch (e) {
-    mp3Playing = false;
-  }
-
-  speechBox.classList.add('visible');
-
-  if (mp3Playing) {
-    startLipSync();
-    let lastActive = -2;
-    function syncMP3() {
-      if (introCancelled) return;
-      const t = voiceAudio.currentTime;
-      let activeIdx = -1;
-      for (let i = 0; i < STUDIOS.length; i++) {
-        if (t >= STUDIOS[i].mp3Start && t < STUDIOS[i].mp3End) { activeIdx = i; break; }
-      }
-      if (activeIdx !== lastActive) {
-        lastActive = activeIdx;
-        if (activeIdx === -1) {
-          setDot(0);
-          speechTag.textContent = '🎙️ ऋषि सर • स्वागत';
-          speechText.textContent = `नमस्ते ${studentName}! मैं हूँ आपका ऋषि सर, Gyanu AI के स्मार्ट स्टूडियो में आपका स्वागत है।`;
-          focusStudio(-1);
-        } else {
-          const st = STUDIOS[activeIdx];
-          setDot(activeIdx + 1);
-          speechTag.textContent = `✨ ${activeIdx + 1}/6 • ${st.title}`;
-          speechText.textContent = st.speech;
-          playChime(650 + activeIdx * 50, 0.14, 'sine', 0.025);
-          focusStudio(activeIdx);
-        }
-      }
-      if (!voiceAudio.ended) {
-        mp3Raf = requestAnimationFrame(syncMP3);
-      } else {
-        stopLipSync();
-        focusStudio(-1);
-        setTimeout(finishIntro, 450);
-      }
-    }
-    mp3Raf = requestAnimationFrame(syncMP3);
-  } else {
-    setDot(0);
-    const welcomeLine = `नमस्ते ${studentName}! मैं हूँ ऋषि सर। Gyanu AI के स्मार्ट स्टूडियो में आपका स्वागत है।`;
-    speechTag.textContent = '🎙️ ऋषि सर • स्वागत';
-    speechText.textContent = welcomeLine;
-    await speakHindi(welcomeLine, 4000);
-    if (introCancelled) return;
-
-    for (let i = 0; i < STUDIOS.length; i++) {
-      if (introCancelled) return;
-      const st = STUDIOS[i];
-      setDot(i + 1);
-      speechTag.textContent = `✨ ${i + 1}/6 • ${st.title}`;
-      speechText.textContent = st.speech;
-      playChime(660 + i * 55, 0.14, 'sine', 0.028);
-      focusStudio(i);
-      await speakHindi(st.speech, 3500);
-      if (introCancelled) return;
-    }
-
-    focusStudio(-1);
-    playChime(880, 0.2, 'triangle', 0.035);
-    await wait(450);
-    if (!introCancelled) finishIntro();
-  }
-}
-
-function finishIntro() {
-  introCancelled = true;
-  stopLipSync();
-  if (mp3Raf) cancelAnimationFrame(mp3Raf);
-  const voiceAudio = document.getElementById('voiceAudio');
-  if (voiceAudio) { voiceAudio.pause(); voiceAudio.currentTime = 0; }
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  localStorage.setItem(KEY_SEEN, '1');
   showHomeDashboard();
 }
 
 function showHomeDashboard() {
-  document.body.classList.remove('intro-locked');
-  document.getElementById('introLayer').classList.remove('active');
-  document.getElementById('speechBox').classList.remove('visible');
-  document.getElementById('palmGlow').classList.remove('active');
+  document.body.classList.remove('modal-locked');
   document.getElementById('homePortal').classList.add('visible');
   window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-function replayIntro() {
-  runIntroSequence();
 }
 
 /* Name Edit Modal */
@@ -1506,18 +954,15 @@ function saveEditedName() {
   if (studentName) {
     document.getElementById('studentNameInput').value = studentName;
     updateStudentLabels();
-  }
-  // Returning students go directly to the dashboard (smart board users can always tap "परिचय फिर देखें")
-  if (studentName && introSeenBefore) {
     document.getElementById('startScreen').classList.add('hidden');
     showHomeDashboard();
   } else {
-    document.body.classList.add('intro-locked');
+    document.body.classList.add('modal-locked');
   }
 })();
 
 document.getElementById('studentNameInput').addEventListener('keydown', e => {
-  if (e.key === 'Enter') startWithIntro();
+  if (e.key === 'Enter') enterDashboard();
 });
 </script>
 </body>
